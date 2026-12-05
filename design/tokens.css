@@ -1,0 +1,31 @@
+/* tokens.css — the single place colours, spacing and type are defined.
+   No component file may hardcode any of these values. Change a value here,
+   and it changes everywhere it is used. */
+
+:root {
+  /* Colour: one accent, used only where the eye should land. */
+  --paper: #fbfaf7;        /* page background */
+  --surface: #ffffff;      /* card background */
+  --ink: #1a1a17;          /* body text and the price */
+  --ink-soft: #5c5f5a;     /* labels, secondary facts */
+  --line: #e2ded4;         /* borders and dividers */
+  --accent: #0f5f52;       /* the one accent: buttons, focus, error edge */
+  --accent-ink: #ffffff;   /* text on the accent */
+
+  /* Spacing: five steps, used for every margin, padding and gap. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+
+  /* Type: four sizes. The price is the largest thing on the page. */
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-title: 1.5rem;
+  --text-price: 1.75rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius: 10px;
+  --measure: 68ch;         /* longest comfortable line of text */
+}

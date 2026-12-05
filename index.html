@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Intercity trips leaving Cape Town. See who is already driving, how many seats are offered and what your share of the fuel would be.">
+    <title>Route Agents · Trips from Cape Town</title>
+    <link rel="stylesheet" href="design/tokens.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="brand">Route Agents</p>
+      <p class="purpose">Trips leaving Cape Town. The price per seat is fixed when the driver posts the trip.</p>
+    </header>
+
+    <main>
+      <section id="routes" aria-labelledby="routes-heading">
+        <h1 id="routes-heading">Trips leaving Cape Town</h1>
+
+        <!-- Screen readers hear the count and any change to it. -->
+        <p id="route-status" class="visually-hidden" role="status"></p>
+
+        <p id="empty-state" class="state" hidden>No trips are posted yet. Check back soon.</p>
+        <p id="error-state" class="state state-error" hidden>The trips could not be loaded. Refresh the page to try again.</p>
+
+        <ul id="route-list" class="route-list"></ul>
+
+        <noscript>
+          <p class="state">Please enable JavaScript to see the trips.</p>
+        </noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Demo data. The drivers and departures are invented; the roads and distances are real. Prices cover fuel only.</p>
+    </footer>
+
+    <!-- One card. script.js clones this for each route and fills the data-field hooks. -->
+    <template id="route-card">
+      <li class="route-card">
+        <p class="route-path">
+          <span data-field="origin"></span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+          <span data-field="destination"></span>
+        </p>
+        <p class="route-price">
+          <span class="route-price-value" data-field="price"></span>
+          <span class="route-price-unit">per seat</span>
+        </p>
+        <p class="route-seats" data-field="seats-left"></p>
+        <dl class="route-meta">
+          <dt>Departs</dt>
+          <dd data-field="departs"></dd>
+          <dt>Trip cost</dt>
+          <dd data-field="total"></dd>
+        </dl>
+        <button type="button" class="route-simulate" data-action="simulate">Simulate a booking</button>
+      </li>
+    </template>
+  </body>
+</html>

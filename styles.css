@@ -1,0 +1,194 @@
+/* styles.css — layout only. Every value comes from design/tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+/* Header: the site's name and one sentence of purpose. No hero, no tagline. */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.purpose {
+  margin: 0;
+  max-width: var(--measure);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--text-title);
+  letter-spacing: -0.01em;
+}
+
+/* The route list is the page. One column on a phone, more as space allows. */
+.route-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-card {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.route-card:focus-within {
+  border-color: var(--accent);
+}
+
+/* Where it goes. */
+.route-path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  font-weight: 600;
+}
+
+.route-arrow {
+  color: var(--ink-soft);
+}
+
+/* The two facts a traveller needs, first and largest. */
+.route-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.route-price-value {
+  font-size: var(--text-price);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.route-price-unit,
+.route-seats {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+/* Secondary facts: when it leaves, what the trip costs in total. */
+.route-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+
+.route-meta dt {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.route-meta dd {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.route-simulate {
+  justify-self: start;
+  margin-top: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.route-simulate:hover {
+  filter: brightness(0.9);
+}
+
+/* Empty and error states say what happened and what to do next. */
+.state {
+  margin: var(--space-4) 0 0;
+  color: var(--ink-soft);
+}
+
+.state-error {
+  padding-left: var(--space-3);
+  border-left: var(--space-1) solid var(--accent);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.site-footer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-4);
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.site-footer p {
+  margin: 0;
+  max-width: var(--measure);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  main,
+  .site-header,
+  .site-footer {
+    padding: var(--space-3);
+  }
+}
